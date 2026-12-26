@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <h1>Counter</h1>
+    <h2 class="value">0</h2>
+    <button class="decrease btn">decrease</button>
+    <button class="reset btn">reset</button>
+    <button class="increase btn">increase</button>
+    <script>
+        const NumberElm = document.querySelector(".value")
+
+        const btnElm = document.querySelectorAll(".btn")
+
+
+        let count=0
+
+        btnElm.forEach((btn)=>{
+            btn.addEventListener("click",(e)=>{
+                const styles= e.currentTarget.classList;
+                if(styles.contains("decrease")){
+                    count--
+                }
+                else if(styles.contains("increase")){
+                    count++
+                }
+                else{
+                    count =0
+                }
+                NumberElm.textContent=count
+
+            })
+            
+
+        })
+
+    </script>
+    
+</body>
+</html>
